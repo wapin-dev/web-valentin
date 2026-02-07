@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffd1ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+#root {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animation des cœurs en arrière-plan */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    color: rgba(255, 105, 180, 0.3);
+}
+
+.heart::before {
+    content: '❤️';
+    filter: drop-shadow(0 2px 4px rgba(255, 105, 180, 0.3));
+}
+
+/* Container principal */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.title {
+    font-size: 2.5em;
+    color: #ff1493;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+    font-weight: 800;
+}
+
+.question {
+    font-size: 1.8em;
+    color: #ff69b4;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+/* Conteneur des boutons */
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 150px;
+    width: 100%;
+}
+
+/* Styles des boutons */
+.btn {
+    padding: 15px 35px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+    color: white;
+    z-index: 50;
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #ffa6c9 0%, #ffb6d9 100%);
+    color: #d63384;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+
+/* Message de succès */
+.success-message {
+    font-size: 1.5em;
+    color: #ff1493;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.celebration {
+    font-weight: 900;
+}
+
+.celebration-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 3em;
+}
+
+.big-heart {
+    display: inline-block;
+    filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.4));
+}
+
+/* Animations confettis améliorées */
+@keyframes fall {
+    to {
+        top: 110vh;
+        opacity: 0;
+    }
+}
+
+@keyframes drift {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(var(--drift, 0)) rotate(90deg);
+    }
+    50% {
+        transform: translateX(calc(var(--drift, 0) * -0.5)) rotate(180deg);
+    }
+    75% {
+        transform: translateX(var(--drift, 0)) rotate(270deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 30px;
+        max-width: 90%;
+    }
+    
+    .title {
+        font-size: 2em;
+    }
+    
+    .question {
+        font-size: 1.4em;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Amélioration visuelle */
+@media (prefers-reduced-motion: no-preference) {
+    .btn-yes {
+        animation: pulse-glow 2s infinite;
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(255, 20, 147, 0.7), 0 0 30px rgba(255, 20, 147, 0.3);
+    }
+}
